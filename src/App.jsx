@@ -1,22 +1,34 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import TopBar from './components/TopBar';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
+import FeaturesPage from './pages/FeaturesPage';
+import About from './pages/About';
+import Services from './pages/Services';
+import Contact from './pages/Contact';
+import Partner from './pages/Partner';
 
 function App() {
   return (
     <AuthProvider>
       <Router>
         <div className="app-wrapper">
+          <TopBar />
           <Navbar />
           
           <main>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/features" element={<FeaturesPage />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/partner" element={<Partner />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
               <Route path="/dashboard" element={<Dashboard />} />

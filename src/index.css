@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
 :root {
   --primary-coral: #FF5757;
   --primary-coral-dark: #E04B4B;
@@ -17,7 +19,8 @@
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
   background-color: var(--bg-darker);
   color: var(--text-light);
   line-height: 1.6;
@@ -135,3 +138,29 @@ h1, h2, h3, h4, h5, h6 {
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
+
+.login-image-wrapper {
+  display: block;
+  height: 100%;
+  padding: 40px 40px 40px 0;
+}
+
+.hide-on-mobile {
+  display: inline;
+}
+
+@media (max-width: 992px) {
+  .login-image-wrapper {
+    display: none;
+  }
+  
+  .nav-links {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hide-on-mobile {
+    display: none;
+  }
+}

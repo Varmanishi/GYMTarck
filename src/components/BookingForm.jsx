@@ -43,37 +43,29 @@ const BookingForm = () => {
             </div>
           </div>
           
-          <div className="booking-form-wrapper">
+          <div className={`booking-form-wrapper ${!user ? 'booking-form-preview' : ''}`}>
+            {!user && (
+              <div className="booking-overlay">
+                <p>Login to Reserve Your Session</p>
+                <a href="/login" className="btn btn-primary" style={{ textDecoration: 'none' }}>Go to Login</a>
+              </div>
+            )}
             <form className="booking-form" onSubmit={handleSubmit}>
-              {!user && (
-                <div className="input-row">
-                  <div className="input-group">
-                    <label htmlFor="name">Full Name</label>
-                    <input type="text" id="name" className="input-field" placeholder="John Doe" required />
-                  </div>
-                  <div className="input-group">
-                    <label htmlFor="email">Email Address</label>
-                    <input type="email" id="email" className="input-field" placeholder="john@example.com" required />
-                  </div>
+              <div className="input-row">
+                <div className="input-group">
+                  <label>Booking As</label>
+                  <input type="text" className="input-field" value={user ? `${user.name} (${user.email})` : 'Guest Preview'} disabled style={{ opacity: 0.7 }} />
                 </div>
-              )}
-              {user && (
-                <div className="input-row">
-                  <div className="input-group">
-                    <label>Booking As</label>
-                    <input type="text" className="input-field" value={`${user.name} (${user.email})`} disabled style={{ opacity: 0.7 }} />
-                  </div>
-                </div>
-              )}
+              </div>
               
               <div className="input-row">
                 <div className="input-group">
                   <label htmlFor="date">Date</label>
-                  <input type="date" id="date" className="input-field" required />
+                  <input type="date" id="date" className="input-field" required disabled={!user} />
                 </div>
                 <div className="input-group">
                   <label htmlFor="time">Time Slot</label>
-                  <select id="time" className="input-field" required>
+                  <select id="time" className="input-field" required disabled={!user}>
                     <option value="" disabled selected>Select a time</option>
                     <option value="06:00">06:00 AM - 07:00 AM</option>
                     <option value="07:00">07:00 AM - 08:00 AM</option>
@@ -87,7 +79,7 @@ const BookingForm = () => {
               
               <div className="input-group">
                 <label htmlFor="service">Preferred Focus (Optional)</label>
-                <select id="service" className="input-field">
+                <select id="service" className="input-field" disabled={!user}>
                   <option value="general">General Workout</option>
                   <option value="cardio">Cardio & Endurance</option>
                   <option value="strength">Strength Training</option>
@@ -98,7 +90,7 @@ const BookingForm = () => {
               <button 
                 type="submit" 
                 className="btn btn-primary submit-btn" 
-                disabled={status === 'submitting' || status === 'success'}
+                disabled={!user || status === 'submitting' || status === 'success'}
               >
                 {status === 'submitting' ? 'Confirming...' : status === 'success' ? 'Booked Successfully!' : (
                   <>Book 1-Hour Session <Send size={18} style={{ marginLeft: '8px' }} /></>
